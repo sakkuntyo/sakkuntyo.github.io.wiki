@@ -21,11 +21,74 @@ VPS のマシンが実質、ルーター代わりになるという方法
 
 Azure, Sakura, WebArena の VPS それぞれで パルワールドサーバーのUDP フォワーディング を試した結果、安定性や速度が異なったので感想とともに記録を残します。
 
+# テスト環境の構築
+
+OS: ubuntu 22.04 server
+
+1. tailscale をインストールして exitnode を有効化
+
+```
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up --advertise-exit-node
+```
+
+2. tailscale AdminConsole から "Use as exit node" にチェック
+
+![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/aa7549a0-b4ad-4476-836f-2a50b91a66d9)
+
+2. IPv4 フォワーディングを許可
+```
+echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
+```
+
+3. その他
+
+vps 側で 22 や 8211 の inbound を許可
+
 # 注意点
 
-その時たまたま VPS プロバイダ側で障害があったとか、一時的な問題が起きていた可能性もあるのであくまで参考程度に
+その時たまたま VPS プロバイダ側で障害があったとか、一時的な問題が起きていた可能性もあるのであくまで参考程度にしてください。
 
-## Azure
+条件もきっちり揃えられていません。
+
+## Azure VM
+
+### テストに利用したスペック
+
+- コア数とメモリ: 1コア1GB
+- ネットワーク: 100Mbps
+- 金額: 1271円/月 以上
+
+![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/2a7385e9-edc7-4aff-b9c2-db9b938c47c2)
+
+### 速度
+
+速度は出ているけど、レイテンシの値が高い。
+何故かコロンビアやインドのサーバーを利用してました。
+
+![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/619e76a1-7488-42d1-8b78-a71425505937)
+
+念のため別のサイトでも試してみる。
+
+![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/0ea0ce1c-67e2-458e-a3b9-5f41b4d2eda1)
+
+Ping も Jitter も良好
+
+![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/179604e7-768a-4b1d-9204-df203a4e781f)
+
+
+
+
+
+### その他気になった事
+
+tailscale up したときに見覚えのないログが出た、何か改善の余地あり？
+
+> Warning: UDP GRO forwarding is suboptimally configured on eth0, UDP forwarding throughput capability will increase with a configuration change.
+
+
 
 ## Sakura VPS
 
