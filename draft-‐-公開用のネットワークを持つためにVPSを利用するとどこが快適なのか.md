@@ -76,11 +76,18 @@ vps 側で 22 や 8211 の inbound を許可
 
 Ping も Jitter も良好
 
-![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/179604e7-768a-4b1d-9204-df203a4e781f)
+### パルワールドを遊んでみる
 
+ロードがなかなか終わらない・・・
 
+![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/58523e70-1ece-4ef8-beb3-899f968a04d5)
 
+10分程度待てば接続はされた。
+とはいえ建築物の表示にもかなりの時間がかかるため遊ぶのはきびしそう
 
+![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/5348a238-ee87-480c-a586-4da87d6d727c)
+
+![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/1347118a-8921-4d15-83af-373024355511)
 
 ### その他気になった事
 
@@ -88,7 +95,15 @@ tailscale up したときに見覚えのないログが出た、何か改善の�
 
 > Warning: UDP GRO forwarding is suboptimally configured on eth0, UDP forwarding throughput capability will increase with a configuration change.
 
+[この方法](https://tailscale.com/kb/1320/performance-best-practices#ethtool-configuration)で最適化されるらしいですが、残念ながら体感できず。。。
 
+- 翻訳
+> Linux 6.2 以降のカーネルで Tailscale バージョン 1.54 以降を使用すると、[トランスポート層のオフロード](https://www.kernel.org/doc/html/latest/networking/segmentation-offloads.html)によって UDP スループットが向上します。
+
+```
+NETDEV=$(ip route show 0/0 | cut -f5 -d' ')
+sudo ethtool -K $NETDEV rx-udp-gro-forwarding on rx-gro-list off
+```
 
 ## Sakura VPS
 
