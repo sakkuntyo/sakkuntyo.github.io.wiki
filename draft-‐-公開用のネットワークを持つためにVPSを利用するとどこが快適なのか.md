@@ -19,7 +19,7 @@ VPS のマシンが実質、ルーター代わりになるという方法
 - iptables のコマンドを覚えるのがむずかしかった
 - 実際に nginx を使用して比較しても体感できる差が感じられなかった
 
-Azure, Sakura, WebArena の VPS それぞれで パルワールドサーバーのUDP フォワーディング を試した結果、安定性や速度が異なったので感想を含めて記録を残します。
+Azure, Sakura, WebArena の VPS それぞれで パルワールドサーバーのUDP フォワーディング を試した結果、安定性や速度が異なったので感想とともに記録を残します。
 
 # 注意点
 
@@ -36,6 +36,16 @@ Azure, Sakura, WebArena の VPS それぞれで パルワールドサーバー�
 - 金額: 990円/月
 
 ![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/3584674e-7686-41ce-ac1a-6c6242b0c144)
+
+### 速度
+
+![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/e2d4d5fb-c414-4210-9177-8fee6df39364)
+
+### パルワールドを遊んでみる
+
+tailscale ネットワークだけで接続するのと体感は変わらず快適
+
+![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/f2b8f741-d22e-48bc-8119-34f9125d4aa3)
 
 ## WebArena Indigo 
 
@@ -55,7 +65,9 @@ Azure, Sakura, WebArena の VPS それぞれで パルワールドサーバー�
 
 ![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/e913b1f1-c2f4-44bc-9243-83c3b22c00e8)
 
-### パルワールドに接続
+### パルワールドを遊んでみる
+
+なんだかパケロスが激しい
 
 接続してから数十秒の間、建築物のオブジェクトが読み込まれず、これで遊ぶのは厳しそう、と感じました。
 
