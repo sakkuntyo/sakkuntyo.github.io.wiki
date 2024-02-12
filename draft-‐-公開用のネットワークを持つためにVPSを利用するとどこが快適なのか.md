@@ -23,21 +23,27 @@ Azure, Sakura, WebArena の VPS それぞれで パルワールドサーバー�
 
 # 注意点
 
-その時たまたま VPS プロバイダ側で障害があったとか、一時的な問題だった可能性もあるのであくまで参考程度に
+その時たまたま VPS プロバイダ側で障害があったとか、一時的な問題が起きていた可能性もあるのであくまで参考程度に
 
 ## Azure
 
 ## Sakura VPS
 
-スペック: 
+### テストに利用したスペック
+
+- コア数とメモリ: 2コア1GB
+- ネットワーク: 100Mbps
+- 金額: 990円/月
+
+![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/3584674e-7686-41ce-ac1a-6c6242b0c144)
 
 ## WebArena Indigo 
 
 ### テストに利用したスペック
 
-コア数とメモリ: 1コア1GB
-ネットワーク: 100Mbps のベストエフォート
-金額: 449円/月
+- コア数とメモリ: 1コア1GB
+- ネットワーク: 100Mbps
+- 金額: 449円/月
 
 ![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/dc36abca-ef66-4750-942f-0f748d32afce)
 
