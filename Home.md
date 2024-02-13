@@ -7,5 +7,5 @@ a
 シアトル経由になっちゃう
 ![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/b62b3f04-fa69-4575-973c-b8ea9078f868)
 
-ただ、早い
+ただ、ジッターもpingも良好
 ![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/d0e381e3-8f72-4566-8080-18034f4edbff)
