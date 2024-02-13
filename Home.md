@@ -9,3 +9,7 @@ a
 
 ただ、ジッターもpingも良好
 ![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/d0e381e3-8f72-4566-8080-18034f4edbff)
+
+Palも完璧
+![image](https://github.com/sakkuntyo/sakkuntyo.github.io/assets/20591351/ecbfe112-089c-4b39-8608-9b4e1b421310)
+
